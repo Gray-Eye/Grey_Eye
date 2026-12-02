@@ -1,0 +1,16 @@
+# 1-line: Grey_Eye_Fly Milestone 1 — telemetry acquisition and storage complete (telemetry_receiver.py, schema_manager.py, telemetry_storage_worker.py)
+
+- **Project:** Grey_Eye_Fly (private until released)
+- **Milestone:** M1 — Acquire and store telemetry effectively (Steps 1, 2, 4 of flying_data_simulator.md)
+- **Deliverables:**
+  - `telemetry_receiver.py` — UDP socket bound to 127.0.0.1:9001, SO_RCVBUF 65536; `parse_packet()` unpacks the 97-byte little-endian IEEE 754 buffer (`<1f3f4f3f3f3f4f2f1B4f`) into 24 typed fields; returns None on wrong-sized payloads
+  - `schema_manager.py` — `init_database()` creates `drones`, `tracks`, `flight_sessions`, `telemetry_frames` (26 columns) + `idx_session_time` index; `PRAGMA journal_mode=WAL`, `synchronous=NORMAL`
+  - `telemetry_storage_worker.py` — `TelemetryWriter` daemon thread with thread-safe Queue, batched `executemany` (batch_size=100), drain-on-stop
+- **Validation:**
+  - Packet size = 97 bytes (confirmed via struct.calcsize)
+  - All 24 fields round-trip correctly against synthetic packets (float32 tolerance)
+  - Bad-size packets (96, 98, 0 bytes) all return None
+  - Live UDP loopback: send + receive + parse OK
+  - Schema: 4 tables + index present, journal_mode = wal
+  - End-to-end write: 250 frames written in 0.002s, COUNT(*) exact match
+- **Next:** M2 — metadata acquisition (metadata_extractor.py: .drone XML, .track/.race XML, Player.log)

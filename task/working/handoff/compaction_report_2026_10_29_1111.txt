@@ -1,0 +1,53 @@
+Objective
+- Build the Grey_Eye_School reference documentation, one increment at a time. The current increment is T1R.3: the Géomatique spoke (reference\en\02_geomatique.md + FR), 11 chapters, 280 h, QGIS as one standalone chapter.
+Requirements
+- One increment per turn, then stop for validation; no working note before validation.
+- English is the source of truth; French is a real translation with identical IDs and keys.
+- IDs, order, hours, quarters and prerequisite lists must come from the catalogue, never invented; catalogue wins over reasoning.
+- "I want consistency" — new artefacts must follow the 2a–2c pattern already on disk (notably: web resources carry a title only, no author).
+- No catalogue, schema, plan or register file may be modified in this increment.
+- Nothing is pushed or published.
+Decisions
+- GM-SIG-03 (QGIS) is a standalone chapter sourced from the owner's 2026-10-28 instruction quoted in AGENTS.md §QGIS; no other chapter is a QGIS lab.
+- official_code: U02, U03, U13, U22 on all 11 records, subject-level, no per-chapter guess.
+- Same-quarter prerequisite orders stated in four records (GM-REF-01 after MP-ALG-02; GM-TOP-02 after MP-OPT-02; GM-SIG-02 and GM-SIG-03 after GM-SIG-01).
+- GM-PHO-02 keeps only MP-OND-02 as prerequisite (catalogue); its GM-SIG-01 dependency is named in the justification instead of being added.
+- Instrument chapters (GM-TOP-01, GM-REF-03, RTK half of GM-TOP-02) are proven at home on field-book-form tables, archived RGP/NGF data or simulated observations; instruments belong to the U22 placements (integration time).
+- Coverage repair: five key-knowledge items initially had no evidence; seven pass criteria were strengthened and a fifth evidence (ME-5) added to GM-SIG-01, GM-SIG-03, GM-PHO-01, GM-PHO-02; by-hand mapping recorded in the note.
+- Web authors and three URL swaps were added, then reverted on the owner's consistency instruction (projection-reference.org, surveyequipment.com, spatialanalysisonline.com restored).
+Work State
+Completed
+- reference\en\02_geomatique.md: 1,218 lines, 71,085 bytes, 11 records, 280 h (Q1 3 / Q2 2 / Q3 5 / Q4 1 = 64 + 56 + 132 + 28).
+- reference\fr\02_geomatique.md: 1,230 lines, 79,205 bytes, same IDs, order and keys.
+- Checker %TEMP%\opencode\t1r3_check.py: ERRORS: 0, exit 0; evidence per record [4, 4, 4, 4, 4, 5, 4, 5, 5, 5, 4].
+- python scripts/verify_environment.py: RESULT: all checks passed, exit 0.
+- State files updated after validation: reference-document.md, reference-document.fr.md, project NEXT_BUILD.md, GeoData\Prepa\README.md, workspace NEXT_BUILD.txt.
+- Working note written: working\task1R\2026-10-29_T1R.3_geomatique-spoke.md.
+Active
+- Final wrap-up of T1R.3: the two spoke files and five modified state files are uncommitted in projects/Grey_Eye_School (last commit is still 486ade7 T1R.2c: Data sciences spoke, 9 records EN + FR).
+Blocked
+- (none)
+Next Move
+1. Run git -C projects/Grey_Eye_School status --short to confirm the six expected entries, then commit locally with a message like T1R.3: Géomatique spoke, 11 records EN + FR (no push).
+2. Show the commit hash and a clean working tree as evidence.
+3. Ask for validation of T1R.4 (Drone + transversal) before starting it.
+Relevant Files
+- projects\Grey_Eye_School\GeoData\Prepa\reference\en\02_geomatique.md: the English spoke just written.
+- projects\Grey_Eye_School\GeoData\Prepa\reference\fr\02_geomatique.md: the French companion.
+- C:\Users\Admin\AppData\Local\Temp\opencode\t1r3_check.py: the increment's checker (0 errors); the base for verify_task1.py at T1R.8.
+- C:\Users\Admin\Documents\Grey_Eye\working\task1R\2026-10-29_T1R.3_geomatique-spoke.md: the validated note (evidence, decisions, follow-ups).
+- projects\Grey_Eye_School\GeoData\Prepa\schema\chapter-record.md: the record contract and validation rules.
+- projects\Grey_Eye_School\GeoData\Prepa\curriculum\chapters.md · chapters.fr.md: the 53-chapter index, source of IDs/hours/quarters/prereqs.
+- projects\Grey_Eye_School\GeoData\Prepa\baseline.md: part 2 §1 rows 1–10 and part 4 are the Géomatique sources.
+- projects\Grey_Eye_School\GeoData\Prepa\register\long-concepts.md: L3–L8 touched by this spoke; unchanged.
+- C:\Users\Admin\Documents\Grey_Eye\NEXT_BUILD.txt: workspace queue, T1R.3 DONE / T1R.4 NEXT.
+- projects\Grey_Eye_School\NEXT_BUILD.md: project queue, same state.
+- projects\Grey_Eye_School\GeoData\Prepa\README.md: content hub, Built at T1R.3 section added.
+- projects\Grey_Eye_School\GeoData\Prepa\reference-document.md · .fr.md: EN/FR hubs, State column updated.
+- C:\Users\Admin\Documents\Grey_Eye\GOVERNANCE.md: rules 3, 4, 5, 6, 9, 10 governing this work.
+Important Context
+- 45 records / 974 h per language are now written; remaining spokes are 00_transversal (TR-IGN-01, 18 h) and 04_drone (7 chapters, 178 h) = 196 h.
+- The checker was deliberately relaxed to the 2a–2c practice (web = title only; book/video = title + author); schema\chapter-record.md says "Book, video, web; title and author minimum" — this conflict is recorded as follow-up 2 and left for the owner at T1R.8.
+- Two evidence dependencies need a future decision: GM-REF-03 ME-1 and GM-TOP-01 ME-1 need a field book that does not exist yet; GM-PHO-01 ME-2 assumes 30–60 photos at ~1 cm GSD.
+- Console output mangles UTF-8 accented characters; verify with grep -c "Géomatique" rather than the printed line.
+- Project repo is local-only; git push requires approval in the same turn.

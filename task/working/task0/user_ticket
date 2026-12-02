@@ -1,0 +1,33 @@
+PC & WORKSPACE Definition
+
+1) Unify /task-completed and /working
+
+working
+/active
+	/task
+/handoff
+/completed (preious task-completed)
+	/all (one line & 
+	/task0
+	/task1
+
+
+next task opens in /working/task
+Previous 
+
+
+GRAI = Gui Rho Artificial Intelligence = User level AI
+(Currently named Grey_Eye) Outside GRAI is the user level (or other Ais)
+
+
+Grey Eye = machine top level AI = all projects master
+(Currently named projects) like the lead project leader
+
+Grey Eye
+GEWA = Workspace Agents of Grey Eye
+
+Run GEWA1 to GEWA5
+
+Answer this :
+What is Grai mode ? (next to build and plan mode)
+How did you create it ?

@@ -1,0 +1,20 @@
+# Local-only: never committed, never pushed.
+memory/
+backups/
+
+# Secrets
+secrets.env
+*.key
+*.pem
+
+# Operating system
+Thumbs.db
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# OpenCode local state
+.opencode/state/

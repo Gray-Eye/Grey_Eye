@@ -1,0 +1,82 @@
+To integrate NVIDIA NIM with OpenCode, you must configure it as an OpenAI-compatible provider using the @ai-sdk/openai-compatible npm package. ⁠ This setup allows you to access enterprise-grade models like Llama 3.1 or GLM-5.2 for free via NVIDIA's hosted inference endpoints. ⁠
+
+Configuration Steps:
+
+Generate API Key: Create a key at build.nvidia.com and export it as an environment variable (e.g., export NVIDIA_API_KEY="nvapi-..."). ⁠
+Install Package: Ensure @ai-sdk/openai-compatible is installed. ⁠
+Edit Config: Update your ~/.config/opencode/opencode.json to include the NVIDIA provider with the base URL https://integrate.api.nvidia.com/v1. ⁠
+Example Configuration:
+
+{
+  "$schema": "https://opencode.ai/config.json",
+  "provider": {
+    "nvidia": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "NVIDIA NIM",
+      "options": {
+        "baseURL": "https://integrate.api.nvidia.com/v1",
+        "apiKey": "{env:NVIDIA_API_KEY}"
+      },
+      "models": {
+        "meta/llama-3_1-70b-instruct": {
+          "name": "Llama 3.1 70B"
+        }
+      }
+    }
+  },
+  "model": "nvidia/meta/llama-3_1-70b-instruct"
+}
+
+Important Considerations:
+
+Rate Limits: The free tier is intended for prototyping and has rate limits (e.g., ~40 RPM per model). ⁠
+Reasoning Models: For models like DeepSeek V4 or Kimi K2.6, you may need to add chat_template_kwargs: { "thinking": true } to prevent API hangs. ⁠
+Tool Calling: Some users report tool-calling issues with NVIDIA models; a plugin like opencode-fix-nim can resolve these by injecting required ID fields.
+
+
+
+
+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
+
+import requests
+
+invoke_url = "https://integrate.api.nvidia.com/v1/chat/completions"
+stream = True
+
+headers = {
+    "Authorization": "Bearer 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",
+    "Accept": "text/event-stream" if stream else "application/json",
+}
+
+payload = {
+  "messages": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "type": "text",
+          "text": "What is in this image?"
+        },
+        {
+          "type": "image_url",
+          "image_url": {
+            "url": "https://assets.ngc.nvidia.com/products/api-catalog/phi-3-5-vision/example1b.jpg"
+          }
+        }
+      ]
+    }
+  ],
+  "model": "moonshotai/kimi-k3.1-pro",
+  "max_tokens": 16384,
+  "seed": 0,
+  "stream": stream,
+  "reasoning_effort": "low"
+}
+
+response = requests.post(invoke_url, headers=headers, json=payload, stream=stream)
+if stream:
+    for line in response.iter_lines():
+        if line:
+            print(line.decode("utf-8"))
+else:
+    print(response.json())

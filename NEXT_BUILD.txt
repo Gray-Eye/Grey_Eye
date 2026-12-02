@@ -1,0 +1,55 @@
+# Grey Eye — Priority Queue
+# Updated: 2026-11-26
+# Read first. One increment at a time. Stop for user validation.
+# A plan may cover several increments; only building and validation are sequential.
+
+REFINEMENT — workspace v2                                     2026-11-26
+
+  R1   ADR-005 + topology moves                     EXECUTED, GATE PENDING
+       `task\` replaces `working\` + `task-completed\`;
+       projects renamed GE_Brain, GE_Fly, GE_School;
+       QGIS under `Geodata\`; `archive\v2-2026-11` opened;
+       verifier, queue, AGENTS.md and GOVERNANCE rewritten.
+       See governance\ADR-005-workspace-refinement.md
+
+  R2   Drop list, itemised                              NEXT
+       one row per retired file, each accept-or-reject.
+       Candidates: `Refinement.txt` (once executed),
+       `docs\Setup_Instructions_OpenCode.docx` (keep, owner's call).
+
+PROJECTS
+
+  GE_Brain   active — `GE_Light\` empty, awaiting the owner's
+             directive. No AGENTS.md, no .git, no memory\ inside it.
+  GE_Fly     active — `liftoff\` pipeline M1–M3 done 2026-11-06;
+             `mecha\` empty. Nothing queued.
+  GE_School  active — 53 reference records EN + FR, T1R.1–T1R.4 done.
+             Not extended.
+
+CLOSED AND LEFT
+
+  TASK0   environment, 0.1–0.8                     CLOSED  2026-10-27
+  TASK1   School documentation, T1R.1–T1R.4        DONE    2026-10-31
+          T1R.5–T1R.8 left the to-do 2026-11-26 (ADR-005
+          decision 5): YouTube guide, spreadsheets, progress,
+          full verification. Not deleted — the design stays in
+          `projects\GE_School\AGENTS.md`.
+  TASK2   workspace upgrade, never built           LEFT THE TO-DO 2026-11-26
+          Backlog archived at
+          archive\v2-2026-11\TASK2-workspace-upgrade-backlog.md
+
+OPEN ITEMS
+
+  1. `memory\` does not exist at the root, and the verifier expects
+     it. Creating it is a rule-1 question: the owner's call.
+  2. `docs\Setup_Instructions_OpenCode.docx` is binary; the owner
+     keeps it as a human-readable document. No conversion planned.
+  3. The OpenRouter key in `docs\provider_solutions.txt` was removed
+     2026-11-26 and is not rotated — the provider is no longer used.
+     The file itself was archived.
+
+DEFERRED AND FIXED POLICIES
+
+  GitHub remote work stays deferred; a push needs approval in the turn.
+  School is private. Fly is private until released. GE_Brain is private.
+  Farm no longer exists. Content\ is retired and must not be recreated.

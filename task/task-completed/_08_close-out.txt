@@ -1,0 +1,7 @@
+# 1-line: TASK0 close-out — OpenCode 3-layer environment fully built, git initialized, backup verified, 0.1–0.7 complete; agent model changed deepseek-v4.1-flash-free → nemotron-3.5-super-vl (to be developed in TASK 2)
+
+- **TASK0 scope:** Build the three-level OpenCode environment (TOP0/TOP1/TOP2), migrate legacy folders, create project identities, set up governance and verification.
+- **Result:** All 8 increments (0.1–0.8) completed or skipped; workspace clean, backed up, git-initted, and validated.
+- **Agent model change:** `deepseek-v4.1-flash-free` → `nemotron-3.5-super-vl` — noted here per closing rule; full treatment deferred to **TASK 2** (workspace improvement & general flow), pre-plan in `working\task0\2026-10-27_0.8_close-out-report.md`.
+- **Key deliverables:** 4 project repos (Farm/Fly/QGIS/School), `scripts/verify_environment.py`, `Grey_Eye\backups\Grey_Eye_2026-10-27.zip`, `working\` notes 0.1–0.8, governance amendments, `.gitignore` updates, secret-scan clean, dual backup placement.
+- **State:** TASK0 closed; TASK1 (School documentation) ready to start; TASK2 pre-planned.

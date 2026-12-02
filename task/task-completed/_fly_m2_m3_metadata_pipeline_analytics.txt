@@ -1,0 +1,17 @@
+# 1-line: Grey_Eye_Fly Milestones 2-3 — metadata acquisition, pipeline linking, analytics view complete
+
+- **Project:** Grey_Eye_Fly (private until released)
+- **Milestone:** M2 — Metadata acquisition; M3 — Automated linking + pipeline + analytics (Steps 3, 5 of flying_data_simulator.md)
+- **Deliverables:**
+  - `metadata_extractor.py` — `parse_drone_spec()` (.drone XML), `parse_track_info()` (.track/.race XML), `detect_runtime_state()` (Player.log); all with safe defaults for missing/malformed input
+  - `main_pipeline.py` — unified pipeline: init DB, metadata via real parser calls (fixes draft's hardcoded metadata), flight session creation, reset detection (timestamp jump → new session), batched Queue writes, graceful Ctrl+C shutdown
+  - `schema_manager.py` — added `create_views()` creating `v_flight_telemetry_complete` (joins sessions, drones, tracks, telemetry_frames)
+- **Validation:**
+  - parse_drone_spec: all 8 fields correct; missing file returns defaults
+  - parse_track_info: all 4 fields correct; missing file returns defaults
+  - detect_runtime_state: scene + flight type parsed from log; defaults when no log
+  - get_or_create_metadata: drone/track inserted once (INSERT OR IGNORE), reset creates new session (sid2 != sid1)
+  - End-to-end: 10 frames/session for 2 sessions, COUNT(*) exact match per session
+  - View `v_flight_telemetry_complete`: 22 columns, analytics query returns correct avg/max speed per session (5.0 mps)
+- **Milestone 1 (previously logged):** telemetry_receiver.py, schema_manager.py, telemetry_storage_worker.py — all validated
+- **Next:** Update flying_data_simulator.md to reflect milestone split and fixes; update AGENTS.md (three-doc source claim outdated)

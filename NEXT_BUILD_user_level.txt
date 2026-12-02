@@ -1,0 +1,50 @@
+NEXT_BUILD_UPDATE
+
+0) GitHub Linkage
+
+We are now linking (back again) github with the local git workspace/folders.
+Gray_Eye is the new GitHub account name. (Global repo holder. The level 0 in cloud instead of user-machine)
+
+level 0 = user machine / cloud holder (cloud and local share the same level 1 /Grey_Eye repo)
+level 1 = workspace, user AI (local share 1 or more cloud repo)
+level 2 = project folder containing active projects, company branches (usually no guideline or agent, until new rules)
+level 3 = project specific (contains project rule, vision, agent, guide, etc.)
+
+GitHub repo's are composed of previous repos/project grouped in /archive (to create), the workspace and the project/company branches :
+- Grey_Eye (the workspace level folder)
+- GE_Brain (AI related)
+- GE_Fly (Drone related)
+
+Grey_Eye is the workspace, named Grey_Eye locally and soon also on GitHub (currently GRAI).
+
+It must hold ... (same as already in place : governance, docs, rules, tasks, etc.)
+
+/archive folder in /Grey_Eye contains only workspace-related archives.
+It will hold what is currently in the 'GRAI' repo on GitHub.
+
+/archive in Gray-Eye will hold inactive and past projects.
+It will hold 'credit scoring', 'energy', 'NLP_CV_Classification' and 'ponytail'.
+
+/archive in GE_Brain (or other level 2) contains archive strictly related to the project, like past versions.
+'Grey-Eye-start' GitHub repo will go in /GE_Brain/archives
+
+GE_School stays local (maybe permanent or not)
+
+
+The goal is anyone could pull 2 repos /Grey_Eye and the desired project, to start working locally
+with the company mindset/rule. Gray-Eye stays the only global repo master. (Until new rules and docs come along related to new contributors)
+
+
+GRAI becomes a folder (an archive version) in Grey_Eye/archives
+
+On Github :
+delete : private repos 'grey eye', 'private_repo'
+move to /archive (to create) : superclean, bluebet, project-0, job-finder, opencode-work-version
+
+currently local archive holds non workspace-related : 'v1-2026-10' and 'v2-2026-11'
+'v2-2026-11' : delete
+
+in 'v1-2026-10' :
+/PREVIOUS : delete, it is already on github and don't serve any purpose here.
+/School : goes into GE_School/archives
+
