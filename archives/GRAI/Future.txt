@@ -1,0 +1,53 @@
+Future 
+
+To build a high-efficiency frontier AI harness that centralizes complexity while maximizing delegation to light specialists, 
+you should focus on domain isolation, Small Language Model (SLM) optimization, and a middleware-driven architecture. 
+This approach ensures that compute is spent only on relevant "expert" logic rather than generalist noise
+.
+1. Implementation: Multi-Index Architecture & Isolation
+The most effective way to minimize compute and maximize precision is to prevent "index dominance"
+. When a single vector index is used for all project documents, large datasets (like job listings or raw scrapes) can pollute 
+retrieval for engineering tasks.
+Separate FAISS Domain Indexes: Instead of one massive index, implement domain-specific indexes (e.g., workspace, knowledge, conversation, project-specific)
+. This ensures only relevant "expert" vectors compete during a query, reducing search space by up to 96% and improving recall accuracy significantly (from 1/6 to 4/6 in recent tests)
+.
+Hybrid Query Routing: Build a router that uses instant keyword-based rules (~90% accuracy) with an SLM fallback for ambiguous queries
+. This avoids the high latency and token cost of using a massive generalist LLM for every routing decision
+.
+Relational Metadata Store: Use SQLite for relational metadata (speakers, sessions, sources) instead of flat JSON files
+. This enables complex joins and decision attribution across multiple project subagents without rewriting the entire cache for every update
+.
+2. Delegation: Specialist Subagents & Middleware
+A frontier harness should follow the principle that agent = model + harness
+. The harness provides the scaffolding that makes light models reliable for complex tasks
+.
+Speaker Identity Model: Define a granular identity model for delegation, distinguishing between the human:creator, the primary:agent (orchestrator), and delegated:subagents (e.g., planner, code-reviewer, security-specialist)
+. This enables decision attribution—knowing exactly which subagent made a specific architecture choice
+.
+Deterministic Middleware: Offload capabilities like context window management (compaction/summarization), PII handling, and policy enforcement to a middleware layer
+. This allows the "light expert" model to focus its limited context window on the task rather than managing its own environment
+.
+Verification Gates: Implement a "Definition of Done" where subagents must provide runnable proof (tests) before declaring victory
+. Only a passing test suite counts as evidence of completion, reducing rework
+.
+3. Efficiency: Light Experts over Big Generalists
+Frontier research suggests that smaller, specialized models can meet or beat large general-purpose models on domain-specific tasks while drastically reducing compute costs
+.
+Model Distillation: Research the use of distilled reasoning models
+. Larger "teacher" models can generate high-quality synthetic data to train light "student" models (under 13B parameters) in specialized skills like coding or math reasoning
+.
+Inference-Time Compute (Reasoning): Instead of using a larger model, use a light model that spends more time "thinking" through chain-of-thought (CoT) reasoning tokens
+. Research indicates that compute spent at inference (giving the model time to reason) often yields better results than compute spent on model size
+.
+Domain-Specific Tuning (InstructLab): Use techniques like InstructLab to infuse your specific project knowledge into a base model without "catastrophic forgetting"
+. This allows the model to learn your project's unique "language" (e.g., custom APIs or legacy codebases like COBOL) more effectively than a general-purpose LLM
+.
+4. Ideas for Frontier Research
+Generative Computing Runtimes: Move away from unstructured mega-prompts toward a programmatic runtime
+. This involves a "smart" shell around the LLM that handles exceptions, memory slots, and structured interfaces, treating the model as a code interpreter rather than a text generator
+.
+Unlearning: Explore research into "unlearning" algorithms to remove outdated project information or harmful biases from specialized models without a full retrain
+.
+In-Place Memory (Non-von Neumann Hardware): Monitor hardware like the IBM NorthPole, which co-locates memory and compute
+. This architecture is specifically optimized for the low-latency needs of generative computing and "thinking" agents
+.

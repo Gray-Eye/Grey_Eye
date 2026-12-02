@@ -1,0 +1,52 @@
+[2026-06-19 18:10:28] === Auto-Connect session ===
+[2026-06-19 18:10:28] [MOCK] Simulating all tiers available
+[2026-06-19 18:10:28] Testing Zen OpenCode Free (Tier 1)...
+[2026-06-19 18:10:28]   -> Available
+[2026-06-19 18:10:28] === Selected: Zen OpenCode Free (Tier 1) ===
+[2026-06-19 18:10:28] Set OPENAI_API_KEY = ***
+[2026-06-19 18:10:28] Set OPENAI_BASE_URL = https://api.opencode.ai/v1
+[2026-06-19 18:10:28] === Connected ===
+[2026-06-19 18:10:31] === Auto-Connect session ===
+[2026-06-19 18:10:31] [MOCK] Simulating tiers 1-3 as failed
+[2026-06-19 18:10:31] Testing Zen OpenCode Free (Tier 1)...
+[2026-06-19 18:10:31]   -> Unreachable
+[2026-06-19 18:10:31] Testing Ollama Cloud (Tier 2)...
+[2026-06-19 18:10:31]   -> Unreachable
+[2026-06-19 18:10:31] Testing Gemini (Tier 3)...
+[2026-06-19 18:10:31]   -> Unreachable
+[2026-06-19 18:10:31] Testing OpenRouter Free (Tier 4)...
+[2026-06-19 18:10:31]   -> Available
+[2026-06-19 18:10:31] === Selected: OpenRouter Free (Tier 4) ===
+[2026-06-19 18:10:31] Set OPENROUTER_API_KEY = ***
+[2026-06-19 18:10:31] Set OPENAI_BASE_URL = https://openrouter.ai/api/v1
+[2026-06-19 18:10:31] === Connected ===
+[2026-06-19 18:10:34] === Auto-Connect session ===
+[2026-06-19 18:10:34] [MOCK] Simulating tiers 1-5 as failed
+[2026-06-19 18:10:34] Testing Zen OpenCode Free (Tier 1)...
+[2026-06-19 18:10:34]   -> Unreachable
+[2026-06-19 18:10:34] Testing Ollama Cloud (Tier 2)...
+[2026-06-19 18:10:34]   -> Unreachable
+[2026-06-19 18:10:34] Testing Gemini (Tier 3)...
+[2026-06-19 18:10:34]   -> Unreachable
+[2026-06-19 18:10:34] Testing OpenRouter Free (Tier 4)...
+[2026-06-19 18:10:34]   -> Unreachable
+[2026-06-19 18:10:34] Testing Ollama Local (Tier 5)...
+[2026-06-19 18:10:34]   -> Unreachable
+[2026-06-19 18:10:34] === ERROR: No provider available ===
+[2026-06-19 18:10:37] === Auto-Connect session ===
+[2026-06-19 18:10:37] [MOCK] Simulating tiers 1-4 as failed
+[2026-06-19 18:10:37] Testing Zen OpenCode Free (Tier 1)...
+[2026-06-19 18:10:37]   -> Unreachable
+[2026-06-19 18:10:37] Testing Ollama Cloud (Tier 2)...
+[2026-06-19 18:10:37]   -> Unreachable
+[2026-06-19 18:10:37] Testing Gemini (Tier 3)...
+[2026-06-19 18:10:37]   -> Unreachable
+[2026-06-19 18:10:37] Testing OpenRouter Free (Tier 4)...
+[2026-06-19 18:10:37]   -> Unreachable
+[2026-06-19 18:10:37] Testing Ollama Local (Tier 5)...
+[2026-06-19 18:10:37]   -> Available
+[2026-06-19 18:10:37] === Selected: Ollama Local (Tier 5) ===
+[2026-06-19 18:10:37] Set OPENAI_API_KEY = ***
+[2026-06-19 18:10:37] Set OPENAI_BASE_URL = http://localhost:11434/v1
+[2026-06-19 18:10:37] Set OLLAMA_PERSONA = agentic-code
+[2026-06-19 18:10:37] === Connected ===

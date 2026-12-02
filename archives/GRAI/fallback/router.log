@@ -1,0 +1,63 @@
+2026-06-19T18:11:40+0200 | ============================================================
+2026-06-19T18:11:40+0200 | Fallback Router initialized
+2026-06-19T18:11:40+0200 | Providers configured: 5
+2026-06-19T18:11:40+0200 | Tier chain: zen-opencode -> ollama-cloud -> gemini -> openrouter -> ollama-local
+2026-06-19T18:11:40+0200 | ============================================================
+2026-06-19T18:11:40+0200 | Routing prompt (length=11) | mock=True | scenario=all-pass
+2026-06-19T18:11:40+0200 | tier=1 | provider=zen-opencode | status=success | latency=0.00s
+2026-06-19T18:11:40+0200 | Selected tier=1 provider=zen-opencode | total_latency=0.00s
+2026-06-19T18:11:40+0200 | ============================================================
+2026-06-19T18:11:40+0200 | Fallback Router initialized
+2026-06-19T18:11:40+0200 | Providers configured: 5
+2026-06-19T18:11:40+0200 | Tier chain: zen-opencode -> ollama-cloud -> gemini -> openrouter -> ollama-local
+2026-06-19T18:11:40+0200 | ============================================================
+2026-06-19T18:11:40+0200 | Routing prompt (length=4) | mock=True | scenario=tier1-fail
+2026-06-19T18:11:40+0200 | tier=1 | provider=zen-opencode | status=fail | latency=0.00s | error="HTTP 503: Service Unavailable"
+2026-06-19T18:11:40+0200 | Tier 1 (zen-opencode) failed -> trying tier 2
+2026-06-19T18:11:40+0200 | tier=2 | provider=ollama-cloud | status=success | latency=0.00s
+2026-06-19T18:11:40+0200 | Selected tier=2 provider=ollama-cloud | total_latency=0.00s
+2026-06-19T18:11:40+0200 | ============================================================
+2026-06-19T18:11:40+0200 | Fallback Router initialized
+2026-06-19T18:11:40+0200 | Providers configured: 5
+2026-06-19T18:11:40+0200 | Tier chain: zen-opencode -> ollama-cloud -> gemini -> openrouter -> ollama-local
+2026-06-19T18:11:40+0200 | ============================================================
+2026-06-19T18:11:40+0200 | Routing prompt (length=4) | mock=True | scenario=tier12-fail
+2026-06-19T18:11:40+0200 | tier=1 | provider=zen-opencode | status=fail | latency=0.00s | error="HTTP 503: Service Unavailable"
+2026-06-19T18:11:40+0200 | Tier 1 (zen-opencode) failed -> trying tier 2
+2026-06-19T18:11:40+0200 | tier=2 | provider=ollama-cloud | status=fail | latency=0.00s | error="Connection refused: api.ollama.cloud:443"
+2026-06-19T18:11:40+0200 | Tier 2 (ollama-cloud) failed -> trying tier 3
+2026-06-19T18:11:40+0200 | tier=3 | provider=gemini | status=success | latency=0.00s
+2026-06-19T18:11:40+0200 | Selected tier=3 provider=gemini | total_latency=0.00s
+2026-06-19T18:11:40+0200 | ============================================================
+2026-06-19T18:11:40+0200 | Fallback Router initialized
+2026-06-19T18:11:40+0200 | Providers configured: 5
+2026-06-19T18:11:40+0200 | Tier chain: zen-opencode -> ollama-cloud -> gemini -> openrouter -> ollama-local
+2026-06-19T18:11:40+0200 | ============================================================
+2026-06-19T18:11:40+0200 | Routing prompt (length=4) | mock=True | scenario=tier5-only
+2026-06-19T18:11:40+0200 | tier=1 | provider=zen-opencode | status=fail | latency=0.00s | error="HTTP 503: Service Unavailable"
+2026-06-19T18:11:40+0200 | Tier 1 (zen-opencode) failed -> trying tier 2
+2026-06-19T18:11:40+0200 | tier=2 | provider=ollama-cloud | status=fail | latency=0.00s | error="Connection refused: api.ollama.cloud:443"
+2026-06-19T18:11:40+0200 | Tier 2 (ollama-cloud) failed -> trying tier 3
+2026-06-19T18:11:40+0200 | tier=3 | provider=gemini | status=fail | latency=0.00s | error="HTTP 429: Rate limit exceeded"
+2026-06-19T18:11:40+0200 | Tier 3 (gemini) failed -> trying tier 4
+2026-06-19T18:11:40+0200 | tier=4 | provider=openrouter | status=fail | latency=0.00s | error="HTTP 401: Unauthorized (invalid API key)"
+2026-06-19T18:11:40+0200 | Tier 4 (openrouter) failed -> trying tier 5
+2026-06-19T18:11:40+0200 | tier=5 | provider=ollama-local | status=success | latency=0.00s
+2026-06-19T18:11:40+0200 | Selected tier=5 provider=ollama-local | total_latency=0.00s
+2026-06-19T18:11:40+0200 | ============================================================
+2026-06-19T18:11:40+0200 | Fallback Router initialized
+2026-06-19T18:11:40+0200 | Providers configured: 5
+2026-06-19T18:11:40+0200 | Tier chain: zen-opencode -> ollama-cloud -> gemini -> openrouter -> ollama-local
+2026-06-19T18:11:40+0200 | ============================================================
+2026-06-19T18:11:40+0200 | Routing prompt (length=4) | mock=True | scenario=all-fail
+2026-06-19T18:11:40+0200 | tier=1 | provider=zen-opencode | status=fail | latency=0.00s | error="HTTP 503: Service Unavailable"
+2026-06-19T18:11:40+0200 | Tier 1 (zen-opencode) failed -> trying tier 2
+2026-06-19T18:11:40+0200 | tier=2 | provider=ollama-cloud | status=fail | latency=0.00s | error="Connection refused: api.ollama.cloud:443"
+2026-06-19T18:11:40+0200 | Tier 2 (ollama-cloud) failed -> trying tier 3
+2026-06-19T18:11:40+0200 | tier=3 | provider=gemini | status=fail | latency=0.00s | error="HTTP 429: Rate limit exceeded"
+2026-06-19T18:11:40+0200 | Tier 3 (gemini) failed -> trying tier 4
+2026-06-19T18:11:40+0200 | tier=4 | provider=openrouter | status=fail | latency=0.00s | error="HTTP 401: Unauthorized (invalid API key)"
+2026-06-19T18:11:40+0200 | Tier 4 (openrouter) failed -> trying tier 5
+2026-06-19T18:11:40+0200 | tier=5 | provider=ollama-local | status=fail | latency=0.00s | error="Connection refused: localhost:11434"
+2026-06-19T18:11:40+0200 | Tier 5 (ollama-local) failed -> trying tier 6
+2026-06-19T18:11:40+0200 | All 5 tiers failed | total_latency=0.00s | last_error=Connection refused: localhost:11434

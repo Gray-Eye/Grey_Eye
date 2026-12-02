@@ -1,0 +1,58 @@
+Goal
+- Build the 5-tier fallback system, then ponytail-rewrite all remaining projects (GE_light, superclean, Blue Bet) except project-0, with inline validation.
+Constraints & Preferences
+- Use subagents for ALL operations — main session is supervisor only, never write/edit directly
+- Work one task at a time, each validated before next
+- Write task-completed logs for each milestone
+- Fallback chain: Zen OpenCode Free → Ollama Cloud → Gemini → OpenRouter free → Ollama Local (agentic code persona)
+- Never test fallback by exhausting real API rate limits — use local mock proxies only
+- Ponytail rewrites follow strict ladder: YAGNI → stdlib → native platform → existing deps → one line → minimum
+- All ponytail output goes into Active/ponytails/<project>/ponytail/; original snapshot into standard/
+- Each ponytail module must have inline if __name__ == "__main__" with assert checks
+- Compaction report written immediately after each /compact call (trigger language updated in both Layer 0 and Layer 1 AGENTS.md)
+Progress
+Done
+- Sharpened Next_build.txt via pimp-my-task
+- Configured DeepSeek V4 Flash thinking variants (none/low/medium/high/max) with "variant": "max" on agent.build
+- Created /think command template and registered in opencode.json
+- Fallback system (Next_build.txt IMPORTANT STEP, 5 tasks): ARCHITECTURE.md, fallback-router.py (Python, stdlib-only, 5 mock scenarios validated), .gitignore updates (Active/ + ~/.opencode/), auto-connect.ps1 (PowerShell with -Mock flags), backlog-scheduler.xml (daily 9AM, 30-min limit, AC-only) — all tested via local mock proxies only
+- Compaction report written: Active/docs/compaction-report/2026-06-19_003-compact-fallback-system.md
+- AGENTS.md trigger language updated: both ~/.opencode/AGENTS.md and Active/AGENTS.md now say "Immediately after each /compact call"
+- GE_light ponytail: 22 files, 1,785 LOC (60% reduction from 4,436 LOC), all inline asserts pass — memory_engine split from 907→161 LOC, logger + sqlite_logger merged, archive/ deleted (3 stale files), 5 external deps dropped
+- superclean ponytail: 20 files parse OK — pipeline+credit_scoring 7 files / 1,007 LOC (50% reduction), NLP_CV_Classification 8 files / 598 LOC (54% reduction, NLP+CV modules merged), energy 5 files / 1,040 LOC (73% reduction, 18 files → 5, openpyxl dropped)
+In Progress
+- Blue Bet ponytail rewrite — exploring codebase (8,921 LOC, notebook-based, model_evaluation.py at 7,048 LOC is the biggest target)
+Blocked
+- (none)
+Key Decisions
+- max thinking variant set as default for build agent (highest effort)
+- Fallback mock mode is built into both router and auto-connect — never hits real APIs during testing
+- Compaction report uses separate counter from task-completed (003-compact- vs 003-task-)
+- Compaction trigger language moved from vague "session boundaries" to explicit "after each /compact call" at both Layer 0 and Layer 1
+- GE_light: hardware profiling removed entirely (3 external deps, 4 DB tables), formats reduced from 9 to 5
+- superclean/NLP_CV: NLP and CV classification modules merged (they were 99% identical patterns)
+- superclean/energy: 18 files merged to 5, Excel output replaced with CSV (openpyxl dropped), all bonus deps made optional
+- Blue Bet is notebook-based — rewrite will extract logic from .ipynb cells into .py modules (not convert all notebooks, just the reusable core)
+Next Steps
+1. Complete Blue Bet ponytail: snapshot → spec → rewrite (split model_evaluation.py and data_exploration.py into focused modules)
+2. Write task-completed logs for superclean and Blue Bet
+3. Run GE_light functionally against Ollama to verify the ponytail version runs end-to-end
+4. Update Next_build.txt with checkmarks for completed ponytail projects
+Critical Context
+- Model: opencode/deepseek-v4-flash-free — DeepSeek maps low/medium to high; xhigh maps to max; only none, high, and max are distinct
+- Free OpenCode provider may restrict max thinking — fallback to high if max unavailable
+- Router mock scenarios validated: all-pass, tier1-fail, tier12-fail, tier5-only, all-fail
+- Blue Bet is the largest ponytail target (8,921 LOC) — notebook-based with 8 .ipy files; scripts/utils/model_evaluation.py alone is 7,048 LOC; scripts/utils/data_exploration.py is 1,218 LOC
+- Ponytail rewrites are stored in Active/ponytails/ not in the original project directories — originals remain untouched
+- project-0 explicitly excluded from ponytail rewrites
+Relevant Files
+- Active/fallback/ARCHITECTURE.md: Fallback architecture — 5-tier chain, detection triggers, routing flow
+- Active/fallback/fallback-router.py: Router with ReachabilityChecker, PersonaManager, MockHandler
+- Active/fallback/auto-connect.ps1: Auto-connect script with -Mock flags
+- Active/scripts/backlog-scheduler.xml: Daily 9AM Task Scheduler export
+- Active/ponytails/GE_light/ponytail/: 22 files — ge_core/ (890 LOC), ge_utils/ (484 LOC), main.py + tools/ (411 LOC)
+- Active/ponytails/superclean/ponytail/: 20 files — pipeline+credit (1,007 LOC), NLP_CV (598 LOC), energy (1,040 LOC)
+- Active/ponytails/Blue Bet/: Directory set up, rewrite pending
+- Active/docs/compaction-report/2026-06-19_003-compact-fallback-system.md: Compaction report for this session
+- ~/.opencode/AGENTS.md + Active/AGENTS.md: Both updated with /compact trigger language
+- Active/Next_build.txt: Priority queue — fallback tasks marked complete, ponytail tasks remaining

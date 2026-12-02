@@ -1,0 +1,56 @@
+Goal
+- Execute the GE Memory Triple Architecture plan: build 4-tier memory with governance, three domain-specific FAISS channels, and a query router.
+Constraints & Preferences
+- Zero deletions — every new entity is a new file; archiving is deferred
+- No job-finder data in memory or RAG (GRAI directive)
+- Separate domain FAISS indexes (no wrapper class over RAGSync)
+- Delegate everything to subagents; main session orchestrates only
+- Brain protection (ge_memory.db) is absolute: never modified, never scanned
+Progress
+Done
+- mda-analyst-v2 gap analysis: 10 gaps, 12 sub-gaps resolved, MDA written to Active/docs/plans/GE-mda-analysis.md
+- Orchestration plan written to Active/docs/plans/GE-memory-triple-orchestration.md
+- M0: Brain restored (sandbox → ponytail/data/memory/), integrity OK, 2 backups in backups/ge_memory/
+- M0: tools/backup_brain.py with backup/restore/list/prune; auto-backup hook in main.py
+- M0: Brain protection rules in 3 files (Active/AGENTS.md, ponytail/AGENTS.md, docs/governance/brain-protection-rules.md)
+- M1: ge_core/metadata_db.py (6 tables, 4 methods); 11 speakers seeded; 3 channels registered
+- M1: 1,445 engineering chunks extracted → workspace_knowledge FAISS (query-verified)
+- M2: knowledge_artificial channel created (empty FAISS, schema verified); tools/cloud_sync.py placeholder
+- M3: rag_docs channel created (empty FAISS); ge_core/knowledge_router.py (194 lines) with keyword classifier + lazy-loaded RAGSync per channel
+- M3: sandbox/test_recall_v2.py integrated with KnowledgeRouter (7 edits)
+- M4: Task log written (2026-06-20_003-triple-arch-execution.md); Next_build.txt updated; backlog regenerated (38 entries)
+- Verification: 293/293 tests PASS, 21/21 modules import clean, backup system operational
+In Progress
+- (none)
+Blocked
+- (none)
+Key Decisions
+- No job-finder in memory/RAG: 43k job_finder chunks excluded from all channels; knowledge_artificial stays clean
+- Separate domain FAISS indexes: each channel gets its own index.faiss; router selects at query time; no wrapper class
+- PD-1: Multi-channel feeding → rewrite index_everything.py with native multi-channel output
+- PD-2: OpenCode Cloud Sync → hybrid (session-end push + 6h polling), deferred implementation
+- PD-3: RAG doc format phases → PDF+text+md Phase 1, image Phase 2, audio Phase 3, video Phase 4; MVP coverage gate (≥80% + code review)
+- PD-4: Ingestion → full rebuild per channel MVP; hybrid deferred until >100k chunks or >10 min rebuild
+- Schema: hybrid metadata.db with shared tables (speakers, channels, sessions) + per-channel chunk tables
+- Governance: code-review checklist + runtime guard (tools/check_brain_safety.py WARN+LOG)
+- Test bug deferred: 1 remaining test_session_manager.py bug deferred per GRAI; resolved naturally (293/293 now pass)
+Next Steps
+- Fix last test bug (resolved naturally in execution — 293/293 passing)
+- Deferred work: GE user docs (Task 2), Blue Bet, superclean ponytail rebuild
+- Future: implement opencode cloud sync hook, feed knowledge_artificial channel, user document ingestion to rag_docs
+Critical Context
+- 3 RAGSync instances = 3 SentenceTransformer model loads (~270 MB total); acceptable for separate-index architecture
+- test_recall_v2.py lives in sandbox/ but reads from ponytail/ channels via router
+- Backlog auto-regenerated: python scripts/update-backlog.py from Active/
+- Next_build.txt at Active/Next_build.txt — updated with completed M0-M4 entries
+Relevant Files
+- Active/docs/plans/GE-memory-triple-architecture.md: Canonical master plan
+- Active/docs/plans/GE-memory-triple-orchestration.md: Execution plan with phases, subagent assignments, file manifest
+- Active/docs/plans/GE-mda-analysis.md: mda-analyst-v2 gap analysis (10 gaps, 12 sub-gaps)
+- Active/docs/governance/brain-protection-rules.md: Standalone brain protection governance
+- Active/ponytails/GE_light/ponytail/ge_core/metadata_db.py: 6-table metadata DB (shared + per-channel)
+- Active/ponytails/GE_light/ponytail/ge_core/knowledge_router.py: 3-channel query router (194 lines)
+- Active/ponytails/GE_light/ponytail/tools/backup_brain.py: Brain backup/restore/list/prune
+- Active/ponytails/GE_light/ponytail/tools/cloud_sync.py: Placeholder for opencode cloud sync
+- Active/ponytails/GE_light/task-completed/2026-06-20_003-triple-arch-execution.md: Task completion log
+- Active/Next_build.txt: Priority queue (updated — M0-M4 marked complete)

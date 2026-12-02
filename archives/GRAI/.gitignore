@@ -1,0 +1,40 @@
+# === SECURITY — API keys (NEVER COMMIT) ===
+Provider_API.txt
+governance/Provider_API.txt
+governance/Providers - API Keys.txt
+gemini_api_key.sh
+ollama_API_key.sh
+
+# === Backup copies of secrets ===
+backups/Provider_API.txt
+backups/*.sh
+
+# === RAG docs (too large, not code) ===
+rag_docs/
+
+# === OpenCode work version (private repo) ===
+Repos/opencode_work_version/
+
+# === Grey Eye full environment (private repo) ===
+Repos/GE_light/
+
+# === Databases ===
+*.db
+*.db-shm
+*.db-wal
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# === OS ===
+Thumbs.db
+.DS_Store
+
+# === Fallback secrets ===
+fallback/*.key
+fallback/*.env
+fallback/auto-connect.ps1

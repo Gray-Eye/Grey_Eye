@@ -1,0 +1,63 @@
+# Next Build — Workspace Queue
+
+Cross-project and infrastructure tasks. Project-specific tasks are in their respective `Repos/<project>/next_build.md` files.
+
+1 Session dumps 
+
+Are the content of session_dumps accurate ? (real content from opencode ?)
+Strictly verify with a few table content reading.
+
+Keep in mind for the injection : regarde length to match max context window size.
+imported dumped sessions, if correctly enterely dumped may contain up to 200 000. 
+
+
+2. Grey Eye autonomy and abilities
+
+Alternate between GE talks and Ge developments.
+You talk to him, identifying improving zone from real world usage. 
+For example, you see
+"loading weights" visible at each message, souldn't
+TTFT at launch is way to high
+etc.
+
+You code to improve what you found
+Then you verify your new code at real usage
+and you start over on new improvements zone to detect while talking to him.
+
+If you stuck, try to leverage ideas with the help of GE.
+Expose them to a "cobuilder" related agent (you need to create one adapted for the use case) 
+So we are also improving our agents library (cobuilder, etc.)
+
+
+
+3. data explorator. SQL commands & dashboard on Grey Eye databases and tables
+
+
+---
+
+## Current Tasks
+
+0) Session dump into Grey Eye
+   - dump full raw session content into dedicated table with agent name, date, full content
+   - create bronze_to_ge.py pipeline
+
+1) Smart brain backup
+   - backup_brain.py now supports prune-smart (today/yesterday/last week/last month)
+   - keep brain protected
+
+---
+
+## Pending
+
+4) Agent profiles
+   - Council finds user feature
+   - MDA finds what and how
+   - Agents: manage-exec, Architect, Planner, Exec general, Exec code
+
+---
+
+## Infrastructure
+
+- Per-repo next_build.md files created for: Blue Bet, superclean, job-finder
+- GE_light next_build.md updated with Session 5 (MDA) and Session 6 (RAG Optimization)
+- Backlog rebuilt from Archives
